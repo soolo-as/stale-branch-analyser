@@ -1,0 +1,4 @@
+node_modules/
+*_analysis/
+dist/
+.DS_Store

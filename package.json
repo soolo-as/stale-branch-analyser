@@ -1,0 +1,51 @@
+{
+  "name": "stale-branch-analyzer",
+  "version": "0.1.0",
+  "description": "Identify stale/redundant feature branches in local git repos.",
+  "main": "main.js",
+  "author": "Soolo",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:deb": "electron-builder --linux deb"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.soolo.stalebranchanalyzer",
+    "productName": "Stale Branch Analyzer",
+    "files": [
+      "main.js",
+      "preload.js",
+      "analyzer.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["deb"],
+      "category": "Development",
+      "executableName": "stale-branch-analyzer",
+      "synopsis": "Identify stale feature branches in git repos",
+      "description": "Desktop tool that copies a git repo to a sibling folder and analyzes feature branches against configurable merge targets to flag stale/abandoned ones. Read-only; original repo is never touched."
+    },
+    "deb": {
+      "depends": [
+        "git",
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Stale Branch Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Stale Branch Analyzer</h1>
+      <button id="back-btn" class="secondary hidden">&larr; Back</button>
+      <button id="export-pdf-btn" class="secondary hidden" title="Export current analysis to PDF">⬇ Export PDF</button>
+      <button id="project-settings-btn" class="secondary hidden" title="Settings for this project">⚙ Project</button>
+      <button id="settings-btn" class="secondary" title="Global default settings">⚙ Defaults</button>
+    </header>
+
+    <main id="home-view">
+      <div id="cards-grid"></div>
+    </main>
+
+    <main id="detail-view" class="hidden">
+      <div id="detail-header"></div>
+      <div id="detail-summary"></div>
+      <table id="branches-table">
+        <thead>
+          <tr>
+            <th>Branch</th>
+            <th>Final</th>
+            <th>Last commit</th>
+            <th>Age</th>
+            <th>Merged?</th>
+            <th>Unmerged commits</th>
+            <th>PR merge</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="branches-tbody"></tbody>
+      </table>
+    </main>
+
+    <div id="progress-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="progress-title">Analyzing...</h2>
+        <p id="progress-message">Starting...</p>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <p id="progress-detail"></p>
+        <button id="cancel-btn" class="danger">Cancel</button>
+      </div>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="settings-title">Analysis settings</h2>
+        <p class="muted" id="settings-subtitle">Applied on the next analysis. Re-analyze to use new values.</p>
+
+        <label class="field">
+          <span>Stale threshold (months)</span>
+          <input type="number" id="set-stale-months" min="0" step="0.5" />
+        </label>
+
+        <label class="field">
+          <span>Protected branches (comma-separated)</span>
+          <input type="text" id="set-protected-branches" placeholder="main, master, staging, prod, develop" />
+          <small class="muted">Never analyzed as stale. Long-lived/shared branches.</small>
+        </label>
+
+        <label class="field">
+          <span>Merge target branches (comma-separated)</span>
+          <input type="text" id="set-merge-targets" placeholder="staging, prod, develop" />
+          <small class="muted">Branches feature branches are expected to merge into. Used for merged/unmerged checks and PR detection. Typically excludes main/master.</small>
+        </label>
+
+        <label class="field checkbox">
+          <input type="checkbox" id="set-include-remotes" />
+          <span>Include remote branches (origin/*)</span>
+          <small class="muted">Picks up branches you haven't checked out locally. Local branches take precedence when both exist.</small>
+        </label>
+
+        <label class="field checkbox">
+          <input type="checkbox" id="set-treat-release-as-protected" />
+          <span>Treat release/* as protected (skip them)</span>
+        </label>
+
+        <div class="modal-actions">
+          <button id="settings-reset" class="secondary">Reset to defaults</button>
+          <button id="settings-clear-override" class="secondary hidden">Use global defaults</button>
+          <span style="flex:1"></span>
+          <button id="settings-cancel" class="secondary">Cancel</button>
+          <button id="settings-save" class="primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="error-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Error</h2>
+        <p id="error-message"></p>
+        <button id="error-close" class="primary">Close</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
