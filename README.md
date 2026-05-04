@@ -1,5 +1,7 @@
 # Stale Branch Analyzer
 
+![Screenshot](screen.png)
+
 A small Electron desktop app that identifies abandoned, redundant, or fully-merged feature branches in local git repositories so you can safely delete them.
 
 **Read-only safety guarantee.** The app never modifies the repository you point it at. It copies the repo to a sibling folder `../{repo}_analysis`, runs every git operation against the copy, and deletes the copy when analysis finishes (or is cancelled).
